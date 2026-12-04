@@ -142,6 +142,19 @@ gangimario.index.html
   </div>
   <button class="reset-btn" onclick="resetChat()">履歴リセット</button>
 </div>
+// 送信処理の例
+function sendMessage(event) {
+  if (event) event.preventDefault(); // ページ再読み込みを防ぐ
+
+  const input = document.getElementById('messageInput'); // 入力欄のIDに合わせる
+  const text = input.value.trim();
+  if (!text) return;
+
+  // ここにメッセージ送信処理を書く...
+
+  input.value = ''; // 入力欄を空にする
+  input.focus();    // ★重要：フォーカスを戻してキーボードを維持する
+}
 
 <div class="chat-box" id="chatBox"></div>
 
